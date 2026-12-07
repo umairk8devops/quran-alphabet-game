@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quran Alphabet Game — Join</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div id="confettiLayer" class="confetti-layer" aria-hidden="true"></div>
+<button id="muteBtn" class="mute-btn" type="button">🔊 Sound: On</button>
+<div class="container">
+  <h1>🌙 Quran Alphabet Game</h1>
+
+  <!-- ============ JOIN ============ -->
+  <div id="joinBox" class="card">
+    <h2>👋 What's your name?</h2>
+    <input type="text" id="nameInput" placeholder="Type your name…" maxlength="20" autocomplete="off">
+    <h3>Pick your avatar!</h3>
+    <div id="avatarGrid" class="avatar-grid"></div>
+    <div class="center" style="margin-top:14px">
+      <button id="joinBtn" class="btn big">Join Game</button>
+    </div>
+    <p id="joinError" class="error"></p>
+  </div>
+
+  <!-- ============ WAITING ============ -->
+  <div id="waitingBox" class="card hidden">
+    <h2>🎉 You're in, <span id="myName"></span>!</h2>
+    <p class="subtitle">Wait for the host to start the game…</p>
+    <h3>Players</h3>
+    <ul id="waitingPlayers" class="scoreboard"></ul>
+  </div>
+
+  <!-- ============ QUESTION ============ -->
+  <div id="playBox" class="card hidden">
+    <p class="question-count" id="qCount"></p>
+    <div class="timer-bar"><div id="timerFill" class="timer-fill"></div></div>
+    <p class="question-label" id="qLabel"></p>
+    <p class="question-prompt arabic" id="qPrompt"></p>
+    <div id="options" class="options"></div>
+    <p class="reveal-banner hidden" id="myResult"></p>
+    <p class="my-score"><span id="myAvatar"></span> ⭐ My score: <span id="myScore">0</span></p>
+    <h3>🏆 Scoreboard</h3>
+    <ul id="scores" class="scoreboard"></ul>
+  </div>
+
+  <!-- ============ MEMORY MATCH ============ -->
+  <div id="memoryBox" class="card hidden">
+    <h2>🧠 Memory Match!</h2>
+    <p class="subtitle">Flip two cards — match the Arabic letter with its English name!</p>
+    <p class="my-score">⭐ Pairs: <span id="memPairs">0</span> / 8 &nbsp;•&nbsp; Flips: <span id="memFlips">0</span></p>
+    <div id="memoryGrid" class="memory-grid"></div>
+    <p class="reveal-banner hidden" id="memDone"></p>
+  </div>
+
+  <!-- ============ GAME OVER — WINNER CELEBRATION ============ -->
+  <div id="overBox" class="card hidden celebration">
+    <p class="trophy" id="trophyPlayer">🏆</p>
+    <p class="winner-avatar" id="winnerAvatarPlayer"></p>
+    <p class="winner" id="winnerText"></p>
+    <p class="my-score" id="myRank"></p>
+    <h3>Final scores</h3>
+    <ul id="finalScores" class="scoreboard"></ul>
+    <div class="center">
+      <button id="playAgainBtn" class="btn big">🔄 Play Again</button>
+    </div>
+  </div>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/game-data.js"></script>
+<script src="/fx.js"></script>
+<script src="/player.js"></script>
+</body>
+</html>

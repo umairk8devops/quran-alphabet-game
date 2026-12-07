@@ -1,0 +1,1 @@
+{"dependencies":{"express":"^4.19.2","qrcode":"^1.5.3","socket.io":"^4.7.5"},"description":"Kids' Quran Arabic alphabet learning game — host on PC, kids join from iPads by QR code","devDependencies":{"socket.io-client":"^4.7.5"},"license":"MIT","main":"server.js","name":"quran-alphabet-game","scripts":{"start":"node server.js","test":"node test/test-flow.js"},"version":"1.0.0"}

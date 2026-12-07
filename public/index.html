@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quran Alphabet Game — Host</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div id="confettiLayer" class="confetti-layer" aria-hidden="true"></div>
+<button id="muteBtn" class="mute-btn" type="button">🔊 Sound: On</button>
+<div class="container">
+  <h1>🌙 Quran Alphabet Game</h1>
+  <p class="subtitle">Host screen — set up the game, kids join from their iPads!</p>
+
+  <!-- ============ SETUP ============ -->
+  <div id="setup" class="card">
+    <h2>🎮 Set up a game</h2>
+    <div class="setup-grid">
+      <div>
+        <label for="difficulty">Difficulty</label>
+        <select id="difficulty">
+          <option value="1">1 — Separate letters</option>
+          <option value="2">2 — Two letters joined</option>
+          <option value="3">3 — Three letters joined</option>
+        </select>
+      </div>
+      <div id="modeWrap">
+        <label for="mode">Game mode</label>
+        <select id="mode">
+          <option value="name">Name the letter (see ا, pick "Alif")</option>
+          <option value="find">Find the letter (see "Alif", pick ا)</option>
+        </select>
+      </div>
+      <div>
+        <label for="numQuestions">Questions</label>
+        <select id="numQuestions">
+          <option value="10">10 questions</option>
+          <option value="20">20 questions</option>
+        </select>
+      </div>
+    </div>
+    <div class="center">
+      <button id="createBtn" class="btn blue big">Create Game</button>
+    </div>
+    <p class="note center">After creating, kids scan the QR code to join. Then press Start!</p>
+    <hr>
+    <h2>👤 Or play alone on this PC</h2>
+    <p class="note center">One child can play right here — no iPad needed. Uses the same difficulty and mode above.</p>
+    <div class="center">
+      <button id="soloBtn" class="btn purple big">▶ Play Alone</button>
+    </div>
+  </div>
+
+  <!-- ============ LOBBY ============ -->
+  <div id="lobby" class="card hidden">
+    <h2>👋 Kids, join the game!</h2>
+    <div class="qr-box">
+      <img id="qrImg" src="/qr.png" alt="QR code to join the game">
+      <p class="join-url" id="joinUrl">Loading join link…</p>
+      <p class="note">Scan with an iPad camera, or type the address above in the iPad browser.<br>
+      Everyone must be on the same Wi-Fi as this PC.</p>
+    </div>
+    <h3>Players joined: <span id="playerCount">0</span></h3>
+    <ul id="lobbyPlayers" class="scoreboard"></ul>
+    <div class="center">
+      <button id="startBtn" class="btn big">▶ Start Game</button>
+      <button id="cancelBtn" class="btn grey">Cancel</button>
+    </div>
+    <p id="lobbyError" class="error"></p>
+  </div>
+
+  <!-- ============ MULTIPLAYER GAME ============ -->
+  <div id="game" class="card hidden">
+    <p class="question-count" id="qCount"></p>
+    <div class="timer-bar"><div id="timerFill" class="timer-fill"></div></div>
+    <p class="question-label" id="qLabel"></p>
+    <p class="question-prompt arabic" id="qPrompt"></p>
+    <div id="hostOptions" class="options hidden"></div>
+    <div id="revealBox" class="hidden">
+      <p class="reveal-banner" id="revealText"></p>
+      <p class="center" id="revealExtra"></p>
+    </div>
+    <div class="game-panels">
+      <div>
+        <h3>🏆 Scoreboard</h3>
+        <ul id="scores" class="scoreboard"></ul>
+      </div>
+      <div>
+        <h3>👀 Live status</h3>
+        <ul id="liveStatus" class="live-status"></ul>
+      </div>
+    </div>
+    <div class="center">
+      <button id="nextBtn" class="btn orange hidden">Next Question →</button>
+    </div>
+  </div>
+
+  <!-- ============ MULTIPLAYER MEMORY MATCH ============ -->
+  <div id="memoryGame" class="card hidden">
+    <h2>🧠 Memory Match — live leaderboard</h2>
+    <p class="note center">Kids flip cards on their iPads. Most pairs wins — fewest flips breaks a tie!</p>
+    <div class="game-panels">
+      <div>
+        <h3>🏆 Leaderboard</h3>
+        <ul id="memoryScores" class="scoreboard"></ul>
+      </div>
+      <div>
+        <h3>👀 Live status</h3>
+        <ul id="memoryLiveStatus" class="live-status"></ul>
+      </div>
+    </div>
+    <div class="center">
+      <button id="memoryEndBtn" class="btn orange big">🏁 End Game &amp; Show Winner</button>
+    </div>
+  </div>
+
+  <!-- ============ SINGLE PLAYER ============ -->
+  <div id="solo" class="card hidden">
+    <p class="question-count" id="soloCount"></p>
+    <div class="timer-bar hidden" id="soloTimerBar"><div id="soloTimerFill" class="timer-fill"></div></div>
+    <p class="question-label" id="soloLabel"></p>
+    <p class="question-prompt arabic" id="soloPrompt"></p>
+    <div id="soloOptions" class="options"></div>
+    <p class="reveal-banner hidden" id="soloReveal"></p>
+    <p class="my-score">⭐ My score: <span id="soloScore">0</span></p>
+    <div class="center">
+      <button id="soloNextBtn" class="btn orange hidden">Next →</button>
+      <button id="soloQuitBtn" class="btn grey">Quit</button>
+    </div>
+  </div>
+
+  <!-- ============ SINGLE PLAYER MEMORY MATCH ============ -->
+  <div id="soloMemory" class="card hidden">
+    <h2>🧠 Memory Match</h2>
+    <p class="subtitle">Flip two cards — match the Arabic letter with its English name!</p>
+    <p class="my-score">⭐ Pairs: <span id="soloMemPairs">0</span> / 8 &nbsp;•&nbsp; Flips: <span id="soloMemFlips">0</span></p>
+    <div id="soloMemGrid" class="memory-grid"></div>
+    <p class="reveal-banner hidden" id="soloMemDone"></p>
+    <div class="center">
+      <button id="soloMemNewBtn" class="btn big hidden">🔄 Play Again</button>
+      <button id="soloMemQuitBtn" class="btn grey">Quit</button>
+    </div>
+  </div>
+
+  <!-- ============ GAME OVER — WINNER CELEBRATION ============ -->
+  <div id="over" class="card hidden celebration">
+    <p class="trophy" id="trophy">🏆</p>
+    <p class="winner-avatar" id="winnerAvatar"></p>
+    <p class="winner" id="winnerText"></p>
+    <h3>Final scores</h3>
+    <ul id="finalScores" class="scoreboard"></ul>
+    <div class="center">
+      <button id="againBtn" class="btn big">🔄 Play Again</button>
+    </div>
+  </div>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/game-data.js"></script>
+<script src="/fx.js"></script>
+<script src="/host.js"></script>
+</body>
+</html>
